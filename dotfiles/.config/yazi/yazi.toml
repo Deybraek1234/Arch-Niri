@@ -33,6 +33,7 @@ code = [{run = 'code %s', block = false, desc = "Open VS code", for ="unix"}]
 [open]
 rules = [
     { url = "*.pdf", use = ["open", "reveal"] },
+    { url = "*.ipynb", use = ["code", "open"] },
     { mime = "image/*", use = ["wp", "open", "reveal"] },
     { url = "*/", use = ["edit", "open", "reveal"] },
     { url = "*.tex", use = ["code", "reveal"]},
@@ -89,7 +90,7 @@ shell_offset = [0, 2, 50, 3]
 
 [tasks]
 image_alloc = 536870912
-image_bound = [0, 0]
+image_bound = [5000, 5000]
 
 [confirm]
 # trash
@@ -124,3 +125,6 @@ sort_by = "none"
 sort_sensitive = false
 sort_reverse = false
 sort_translit = false
+
+[plugin]
+preloaders =[]

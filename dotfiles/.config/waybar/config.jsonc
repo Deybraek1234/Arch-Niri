@@ -14,11 +14,11 @@
 	],
 
 	"modules-center": [
-		"niri/window"	
+		"hyprland/window"	
 	],
 
 	"modules-right": [
-		"niri/workspaces",
+		"hyprland/workspaces",
 		"custom/space",
 		"clock",
 		"custom/space",
@@ -180,6 +180,22 @@
 			"(.*) - bash": "> [$1]"
 		},
 		"format-empty":":)"
-}
+  },
+
+  "hyprland/workspaces": {
+    "active-only": false,
+    "all-outputs": true,
+    "on-scroll-up": "hyprctl dispatch workspace -1",
+    "on-scroll-down": "hyprctl dispatch workspace +1",
+    "format": "{name}",
+    "on-click": "activate",
+    "height": 0
+  },
+  
+  "hyprland/window": {
+    "format": "  {}   ",
+    "icon": false,
+    "format-empty": ":)"
+  },
 }
 

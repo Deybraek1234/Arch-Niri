@@ -1,5 +1,5 @@
 format = """
-[](fg:#ADC62B)[ ](bg:#ADC62B fg:#ffffff)$directory[](bg:#6E655C fg:#ADC62B)$username[](bg:#1F4E2E fg:#6E655C)$hostname[](fg:#1F4E2E)$cmd_duration$jobs$git_branch$git_metrics$git_status$fill$time$line_break$character
+[](fg:#6F6D65)[ ](bg:#6F6D65 fg:#ffffff)$directory[](bg:#5E5E5D fg:#6F6D65)$username[](bg:#514F54 fg:#5E5E5D)$hostname[](fg:#514F54)$cmd_duration$jobs$git_branch$git_metrics$git_status$fill$time$line_break$character
 """
 
 command_timeout = 2000
@@ -7,14 +7,14 @@ scan_timeout = 500
 add_newline = true
 
 [character]
-success_symbol = "[λ](bold #598C39)"
-error_symbol = "[Δ](bold #1F4E2E)"
+success_symbol = "[λ](bold #5C634F)"
+error_symbol = "[Δ](bold #514F54)"
 
 [directory]
 truncation_length = 3
 truncation_symbol = ".../"
 read_only = "  "
-style = "bg:#ADC62B fg:#ffffff"
+style = "bg:#6F6D65 fg:#ffffff"
 format = "[ $path ]($style)"
 
 [fill]
@@ -26,7 +26,7 @@ format = "[   $duration ](bold #ffffff)"
 
 [hostname]
 ssh_only = false
-style = "bg:#1F4E2E fg:#ffffff"
+style = "bg:#514F54 fg:#ffffff"
 format = "[ $hostname ]($style)"
 
 [git_branch]
@@ -40,8 +40,8 @@ format = "[$symbol$number](bold #ffffff)"
 
 [username]
 show_always = true
-style_user = "bg:#6E655C fg:#ffffff"
-style_root = "bg:#4B3318 fg:#9D9083"
+style_user = "bg:#5E5E5D fg:#ffffff"
+style_root = "bg:#1F1E1C fg:#868685"
 format = "[ $user ]($style)"
 
 [time]
@@ -54,7 +54,7 @@ utc_time_offset = "local"
 [sudo]
 symbol = " 󰐼 "
 disabled = false
-format = "[$symbol](bold #1F4E2E)"
+format = "[$symbol](bold #514F54)"
 
 [line_break]
 disabled = false

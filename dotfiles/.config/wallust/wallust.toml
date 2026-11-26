@@ -56,6 +56,8 @@ mako = { template = "colors-mako.sh", target = "~/.config/mako/mako-colors.sh" }
 swaylock = { template = "swaylock.template", target = "~/.config/swaylock/colors" }
 starship = { template = "starship-colors", target = "~/.config/starship/starship-colors" }
 wlr-which-key = { template ="wlr-which-key-config.yaml", target = "~/.config/wlr-which-key/config.yaml" }
+hyprland = { template = "hyprland-colors", target = "~/.config/hypr/colors.lua" }
+hyprlock = { template = "hyprlock-colors", target = "~/.config/hypr/colors.conf"}
 
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.

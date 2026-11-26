@@ -78,15 +78,15 @@ layout {
 	// WAL_COLORS_START
 focus-ring {
     width 1
-    active-color "#ADC62B"
-    inactive-color "#6E655C"
+    active-color "#F5A063"
+    inactive-color "#74737D"
 }
 
 border {
     off
     width 2
-    active-color "#ADC62B"
-    inactive-color "#000400"
+    active-color "#F5A063"
+    inactive-color "#464252"
 }
 // WAL_COLORS_END
 }

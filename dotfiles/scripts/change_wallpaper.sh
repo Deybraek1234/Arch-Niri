@@ -17,6 +17,6 @@ awww img "$l" --transition-type "wave" --transition-fps 60 --transition-duration
 ~/scripts/swaylock.sh &
 ~/scripts/starship.sh &
 
-if [ $close == 1 ]; then
-    niri msg -j windows | jq '.[] | select(.app_id == "wallpaper") | .id' | xargs -r -I {} niri msg action close-window --id {}
+if [ -n "$close" ]; then
+  hyprctl dispatch "hl.dsp.window.close({window = 'class:wallpaper'})"
 fi

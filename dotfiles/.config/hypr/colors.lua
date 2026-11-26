@@ -1,0 +1,22 @@
+return {
+  background = "rgba(53242Cff)",
+  foreground = "rgba(C6C5CFff)",
+  cursor     = "rgba(D996A6ff)",
+
+  color0  = "rgba(464252ff)",
+  color1  = "rgba(5D5A77ff)",
+  color2  = "rgba(AE8DBCff)",
+  color3  = "rgba(91776Bff)",
+  color4  = "rgba(F5A063ff)",
+  color5  = "rgba(EC667Dff)",
+  color6  = "rgba(923E60ff)",
+  color7  = "rgba(A6A4B3ff)",
+  color8  = "rgba(74737Dff)",
+  color9  = "rgba(5D5A77ff)",
+  color10 = "rgba(AE8DBCff)",
+  color11 = "rgba(91776Bff)",
+  color12 = "rgba(F5A063ff)",
+  color13 = "rgba(EC667Dff)",
+  color14 = "rgba(923E60ff)",
+  color15 = "rgba(A6A4B3ff)",
+}

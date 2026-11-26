@@ -14,7 +14,7 @@ BEGIN { meta=0; active=0 }
     # Only trigger if Meta/Command IS being held
     if (meta==1) {
         active=1
-        system("killall -SIGUSR1 waybar")
+        system("pkill -SIGUSR1 waybar")
     }
 }
 
@@ -22,7 +22,7 @@ BEGIN { meta=0; active=0 }
 /KEY_GRAVE.*released/ {
     # Hide Waybar if it was opened by our Mod+Grave combo
     if (active==1) {
-        system("killall -SIGUSR1 waybar")
+        system("pkill -SIGUSR1 waybar")
         active=0
     }
 }
