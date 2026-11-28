@@ -1,14 +1,14 @@
 background: "#282828"
-color: "#A6A4B3"
-border: "#F5A063"
+color: "#A0A3AA"
+border: "#5A8B82"
 
 menu:
   - key: "l"
     desc: Lock
-    cmd: swaylock
+    cmd: hyprctl eval 'lock_and_screen_off("lock")'
   - key: "p"
     desc: Power off monitor and suspend
-    cmd: swaylock & systemctl suspend-then-hibernate
+    cmd: hyprctl eval 'lock_and_screen_off("lock_and_off")' & systemctl suspend_then_hibernate
   - key: "h"
     desc: Hibernate
     cmd: systemctl hibernate

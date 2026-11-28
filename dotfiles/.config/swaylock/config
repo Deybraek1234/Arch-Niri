@@ -7,25 +7,25 @@ timestr=%H:%M
 datestr=%A, %d %B
 font=monospace
 
-color=53242ccc
-inside-color=53242c00
-inside-clear-color=53242c00
-inside-ver-color=f5a063cc
-inside-wrong-color=5d5a77cc
+color=482720cc
+inside-color=48272000
+inside-clear-color=48272000
+inside-ver-color=5a8b82cc
+inside-wrong-color=535765cc
 
-ring-color=91776bff
-ring-clear-color=ae8dbcff
-ring-ver-color=f5a063ff
-ring-wrong-color=ec667dff
+ring-color=7aba94ff
+ring-clear-color=888584ff
+ring-ver-color=5a8b82ff
+ring-wrong-color=cd6e5bff
 
 line-color=00000000
-text-color=c6c5cfff
-text-clear-color=ae8dbcff
-text-ver-color=f5a063ff
-text-wrong-color=c6c5cfff
+text-color=c3c4c9ff
+text-clear-color=888584ff
+text-ver-color=5a8b82ff
+text-wrong-color=c3c4c9ff
 
-key-hl-color=ae8dbcff
-bs-hl-color=5d5a77ff
+key-hl-color=888584ff
+bs-hl-color=535765ff
 separator-color=00000000
 
 indicator-radius=150
