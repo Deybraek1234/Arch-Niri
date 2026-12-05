@@ -8,23 +8,23 @@ waybar = { src = "waybar-colors.css", dst = "~/.config/waybar/colors.css" }
 @import url("colors.css");
  */
 
-@define-color cursor #C89992;
+@define-color cursor #81B4B4;
 @define-color background #000000;
-@define-color foreground #C3C4C9;
-@define-color color0  #090000;
-@define-color color1  #535765;
-@define-color color2  #888584;
-@define-color color3  #7ABA94;
-@define-color color4  #7BA29B;
-@define-color color5  #CD6E5B;
-@define-color color6  #5F3F3A;
-@define-color color7  #A0A3AA;
-@define-color color8  #707277;
-@define-color color9  #535765;
-@define-color color10 #888584;
-@define-color color11 #7ABA94;
-@define-color color12 #5A8B82;
-@define-color color13 #CD6E5B;
-@define-color color14 #7F6561;
-@define-color color15 #A0A3AA;
+@define-color foreground #B7B8BE;
+@define-color color0  #362225;
+@define-color color1  #323344;
+@define-color color2  #326567;
+@define-color color3  #777894;
+@define-color color4  #A8717F;
+@define-color color5  #4BB0AB;
+@define-color color6  #F57993;
+@define-color color7  #909199;
+@define-color color8  #65656B;
+@define-color color9  #323344;
+@define-color color10 #326567;
+@define-color color11 #777894;
+@define-color color12 #924D5F;
+@define-color color13 #4BB0AB;
+@define-color color14 #F794A9;
+@define-color color15 #909199;
 

@@ -79,6 +79,8 @@ hl.on("hyprland.start", function ()
    hl.exec_cmd("sunsetr --background")
    hl.exec_cmd("/usr/bin/awww-daemon")
    hl.exec_cmd("hypridle")
+   hl.exec_cmd("hyprpm reload -n")
+   hl.exec_cmd("wl-gammarelay-rs run")
    --hl.exec_cmd("uwsm app -- bash -c '~/scripts/waybar-toggle.sh'") old script for hiding waybar
 end)
 
@@ -118,6 +120,13 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 hl.config({
+    plugin = {
+      hyprgrass = {
+          sensitivity = 4.0,
+          edge_margin = 20,
+          long_press_delay = 400,
+      },
+    },
     general = {
         gaps_in  = 1,
         gaps_out = 1,
@@ -329,6 +338,7 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
@@ -370,12 +380,16 @@ hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("~/scripts/change_wallpaper.sh random
 hl.bind(mainMod .. " + Shift + D", hl.dsp.exec_cmd("kitty --class wallpaper yazi $HOME/Pictures/wallpaper"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(tui("impala") ,  {float = true}))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("wlr-which-key"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pkill -x wlr-which-key || wlr-which-key"))
 hl.bind(mainMod .. "+SHIFT + RETURN", hl.dsp.exec_cmd("code"))
 
 for key, dir in pairs({h = "left", l = "right", j = "up", k = "down"}) do
   hl.bind(mainMod .. " + Shift + " .. key, hl.dsp.window.move({direction = dir}))
   hl.bind(mainMod .." + " .. key, hl.dsp.focus({direction = dir}))
+end
+
+for key, dir in pairs({left="left", right="right", up="up", down="down"}) do
+  hl.bind(mainMod .. " + Shift +" .. key, hl.dsp.window.move({direction = dir}))
 end
 
  -- hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("hyprlock"), { locked = true})
@@ -391,26 +405,32 @@ local function set_waybar(show)
   end
 end
 
--- Super + grave pressed: show, then auto-hide after 2s
-hl.bind("SUPER + grave", function()
-  set_waybar(true)
-  token = token + 1
-  local mine = token
-  hl.timer(function()
-    if token == mine then set_waybar(false) end
-  end, { timeout = 3000, type = "oneshot" })
-end)
+local function show_waybar_temporarily()
+    set_waybar(true)
+    token = token + 1
+    local mine = token
+    hl.timer(function()
+        if token == mine then set_waybar(false) end
+    end, {timeout = 3000, type="oneshot"})
+end
 
--- grave released: hide right away
-hl.bind("SUPER + grave", function()
-  token = token + 1   -- cancels any pending timer
-  set_waybar(false)
-end, { release = true, ignore_mods = true, non_consuming = true })
+local function hide_waybar()
+    token = token + 1
+    set_waybar(false)
+end
 
-hl.bind("grave", function()
-  token = token + 1
-  set_waybar(false)
-end, { release = true, non_consuming = true })
+hl.bind(mainMod .. "+ grave", show_waybar_temporarily)
+hl.bind(mainMod .. "+ grave", hide_waybar, { release = true, ignore_mods = true, non_consuming = true })
+hl.bind("grave", hide_waybar, {release = true, non_consuming = true})
+
+
+if hl.plugin.hyprgrass then
+  hl.plugin.hyprgrass.bind{
+    pattern = { kind = "edge", origin = "u", direction = "d"},
+    action = function() show_waybar_temporarily() end,
+  }
+end
+
 
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----

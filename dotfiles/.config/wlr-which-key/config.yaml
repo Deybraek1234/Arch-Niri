@@ -1,6 +1,6 @@
 background: "#282828"
-color: "#A0A3AA"
-border: "#5A8B82"
+color: "#909199"
+border: "#924D5F"
 
 menu:
   - key: "l"
@@ -16,5 +16,15 @@ menu:
     desc: Shutdown
     cmd: systemctl poweroff
   - key: "b"
-    desc: Toggle Brightness
-    cmd: pkill -x gammastep || gammastep -O 6500 -b 0.5 &
+    desc: Brightness
+    submenu:
+    - { key: "1", desc: "10%", cmd: "$HOME/scripts/fade-brightness.sh 0.1" }
+    - { key: "2", desc: "20%", cmd: "$HOME/scripts/fade-brightness.sh 0.2" }
+    - { key: "3", desc: "30%", cmd: "$HOME/scripts/fade-brightness.sh 0.3" }
+    - { key: "4", desc: "40%", cmd: "$HOME/scripts/fade-brightness.sh 0.4" }
+    - { key: "5", desc: "50%", cmd: "$HOME/scripts/fade-brightness.sh 0.5" }
+    - { key: "6", desc: "60%", cmd: "$HOME/scripts/fade-brightness.sh 0.6" }
+    - { key: "7", desc: "70%", cmd: "$HOME/scripts/fade-brightness.sh 0.7" }
+    - { key: "8", desc: "80%", cmd: "$HOME/scripts/fade-brightness.sh 0.8" }
+    - { key: "9", desc: "90%", cmd: "$HOME/scripts/fade-brightness.sh 0.9" }
+    - { key: "0", desc: "100%", cmd: "$HOME/scripts/fade-brightness.sh 1.0" }
