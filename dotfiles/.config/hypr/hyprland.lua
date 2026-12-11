@@ -173,12 +173,16 @@ hl.config({
 
     animations = {
         enabled = true,
-        workspace_wraparound = true,
+        workspace_wraparound = false,
     },
 
     misc = {
       mouse_move_enables_dpms = true,
       key_press_enables_dpms = true,
+    },
+
+    binds = {
+      hide_special_on_workspace_change = true,
     },
 })
 
@@ -203,8 +207,8 @@ hl.animation({ leaf = "layers",        enabled = true,  speed = 1, bezier = "eas
 hl.animation({ leaf = "layersIn",     enabled = true, speed = 1, bezier = "easeinoutsine", style = "slide top" })
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1, bezier = "easeinoutsine", style = "slide top" })
 
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "fluent_decel", style = "slidefadevert -100%" }) 
-hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 1, bezier = "fluent_decel", style = "slidefade 10%" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "fluent_decel", style = "slidefadevert 100%" }) 
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 1, bezier = "fluent_decel", style = "fade" })
 
 hl.animation({ leaf = "fade",          enabled = true,  speed = 1, bezier = "fluent_decel" })
 hl.animation({ leaf = "fadeIn" ,       enabled = true, speed = 1, bezier = "fluent_decel" })
@@ -337,9 +341,16 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + R", hl.dsp.layout("mfact exact 0.50"))
+hl.bind(mainMod .. " + A", function()
+  if #hl.get_windows({class = "agy"}) == 0 then
+    hl.dispatch(hl.dsp.exec_cmd("kitty --class agy agy", {workspace = "special:agy"}))
+  else
+    hl.dispatch(hl.dsp.workspace.toggle_special("agy"))
+  end
+end)
 
-
--- Switch workspaces with mainMod + [0-9]
+  -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
@@ -351,8 +362,8 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("grimblast --freeze --notify copy are
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("grimblast --freeze --notify copysave area ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png"))
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
+-- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
@@ -391,6 +402,10 @@ end
 for key, dir in pairs({left="left", right="right", up="up", down="down"}) do
   hl.bind(mainMod .. " + Shift +" .. key, hl.dsp.window.move({direction = dir}))
 end
+
+
+-- Bind mainMod tab to go to last workspace
+
 
  -- hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("hyprlock"), { locked = true})
 

@@ -9,7 +9,7 @@ fi
 
 awww img "$l" --transition-type "wave" --transition-fps 60 --transition-duration 1 &
 
-ln -sf "$l" /tmp/picture.jpg
+ln -sf "$l" /var/tmp/picture.jpg
 wallust run -b fastresize "$l" 
 
 for s in niri mako swaylock starship; do
